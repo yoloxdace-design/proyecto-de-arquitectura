@@ -1,0 +1,306 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Proyecto</title>
+    </head>
+    <body>
+        <h1>Arquitectura de Computadoras</h1>
+        <h2>Unidad 1: Arquitectura de Computadoras</h2>
+        <hr>
+        <h2>1.1 Modelos de Arquitectura de Cómputo</h2>
+        <p>La arquitectura de computadoras es el diseño y la organización de un sistema para un equipo de cómputo. Es un modelo y descripción de cada función, así como los requerimientos y las implementaciones de diseño para varias partes del equipo de cómputo.</p>
+        <img src="modelodearquitectura.jpg" alt="modelodearquitectura">
+        <br>
+        <h2>1.1.2 Clásicas</h2>
+        <p>Estas arquitecturas se desarrollaron en las primeras computadoras electromecánicas y de tubos de vacío. Hay dos arquitecturas distintas relacionadas con el uso y distribución de la memoria: Arquitectura de John Von Neumann y Arquitectura Harvard.</p>
+        <img src="clasicas.jpg"alt="clasicas">
+        <br>
+        <h2>1.1.3 Segmentadas</h2>
+        <p>Es una de las tecnologías utilizadas para realizar la segmentación o paralelismo. Divide el procesador en etapas, procesa una instrucción diferente en cada una y trabaja con varias a la vez. La técnica de implementación clave utilizada para hacer CPU es el pipelining (entubamiento).</p>
+        <p>La segmentación de cauce permite descomponer el proceso de ejecución de las instrucciones en fases o etapas que permitan una ejecución simultánea. Las etapas están conectadas formando una especie de cauce donde las instrucciones entran por un extremo, son procesadas a través de las etapas y salen por el otro.</p>
+        <img src="segmentadas.jpg" alt="segmentadas">
+        <br>
+        <h2>1.1.4 De Multiprocesamiento</h2>
+        <p>Se denomina multiprocesador a un computador que cuenta con dos o más microprocesadores (CPUs). Existen dos tipos principales de arquitecturas:</p>
+        <ul>
+            <li><b>Arquitectura NUMA:</b> Donde cada procesador tiene acceso y control exclusivo a una parte de la memoria.</li>
+            <li><b>Arquitectura SMP:</b> Donde todos los procesadores comparten toda la memoria.</li>
+        </ul>
+        <br>
+        <h2>Clasificación según Flynn:</h2>
+        <ul>
+            <li><b>SISO:</b> (Single Instruction, Single Operand) computadoras monoprocesador.</li>
+            <li><b>SIMO:</b> (Single Instruction, Multiple Operand) procesadores vectoriales, extensiones MMX.</li>
+            <li><b>MISO:</b> (Multiple Instruction, Single Operand) No implementado.</li>
+            <li><b>MIMO:</b> (Multiple Instruction, Multiple Operand) sistemas SMP, Clusters, GPUs.</li>
+        </ul>
+        <img src="multi1.jpg" alt="multi1" width="500">
+        <br>
+        <h2>1.2 Análisis de los Componentes</h2>
+        <p>Los programas cada vez más grandes y complejos demandan mayor velocidad en el procesamiento de información, lo que implica la elección de microprocesadores más rápidos y eficientes.</p>
+        <img src="analisis.jpg" alt="analisis">
+        <br>
+        <h1>Unidad 2: Estructura y Funcionamiento del CPU</h1>
+        <hr>
+        <h2>2.1 Organización del Procesador</h2>
+        <p>La Unidad de Procesamiento (CPU) controla el funcionamiento del computador y lleva a cabo sus funciones de procesamiento de datos. Frecuentemente se le llama procesador.</p>
+        <p>Un procesador incluye tanto registros visibles por el usuario como registros de control/estado. Los registros visibles por el usuario pueden ser de uso general o tener una utilidad especial, mientras que los registros de control y estado se usan para controlar el funcionamiento del procesador, un claro ejemplo es el contador de programa.</p>
+        <h2><b>Funciones principales del CPU</b></h2>
+        <ul>
+            <li>Realiza una gran variedad de cálculos.</li>
+            <li>Ejecuta comparaciones numéricas.</li>
+            <li>Efectúa transferencias de datos.</li>
+            <li>Responde a peticiones de programas en memoria.</li>
+        </ul>
+        <img src="estructuradelprocesador.jpg" alt="estructuradelprocesador">
+        <br>
+        <h2>2.2 Estructura de Registros</h2>
+        <p>Los registros del CPU se emplean para controlar las instrucciones en ejecución, manejar direccionamiento de memoria y propiciar la capacidad aritmética. Los registros vienen de tres tipos: datos, direcciones e índice, que tienen lugar en casi todos los aspectos de la operación del CPU.</p>
+        <h3><b>Tamaño de registros</b></h3>
+        <p>El tamaño de un registro depende del CPU; los más simples tienen registros que aceptan 8 o 16 bits de datos y los más complejos tienen registros de 32, 48 o 64 bits.</p>
+        <img src="registros2.jpg" alt="registros2" width="500">
+        <br>
+        <h2>2.2.1 Registros Visibles para el Usuario</h2>
+        <p>Un registro visible al usuario es aquél que puede ser referenciado por medio del lenguaje máquina que ejecuta la CPU. Prácticamente todos los diseños contemporáneos de CPUs están provistos de varios registros visibles al usuario, en oposición a disponer de un único acumulador.</p>
+        <h3>Clasificación de registros visibles:</h3>}
+        <ul>
+            <li><b>Uso general:</b> Pueden ser asignados por el programador a diversas funciones.</li>
+            <li><b>Datos:</b> Usados únicamente para contener datos.</li>
+            <li><b>Direcciones:</b> Dedicados a un modo de direccionamiento particular.</li>
+            <li><b>Códigos de Condición:</b> Contienen bits fijados por el hardware como resultado de operaciones.</li>
+        </ul>
+        <p><b>Consideraciones de diseño:</b></p>
+        <p>La cantidad de registros generales o especializados es una cuestión de disñeo. No hay solución óptima, pero la tendencia parece ir hacia el uso de registros especializado. Parece óptimo entre 8 y 32 registros.</p>
+        <img src="visibles.jpg" alt="visible" width="500">
+        <br>
+        <h2>2.2.2 Registros de Control y de Estados</h2>
+        <h3>Registros de Control</h3>
+        <p>Hay diversos registros de la CPU que se pueden emplear para controlar su funcionamiento. La mayoría de éstos, en la mayor parte de las máquinas, no son visibles al usuario. Algunos de ellos pueden ser visibles a instrucciones de máquina ejecutadas en un modo de control o de sistema operativo.</p>
+        <h3><b>Registros esenciales para la ejecución de instrucciones:</b></h3>
+        <ul>
+            <li><b>Contador de Programa:</b> Contiene la dirección de la siguiente instrucción</li>
+            <li><b>Registro de Dirección:</b> Se conecta directamente al bus de direcciones.</li>
+            <li><b>Registro de Instrucción:</b> Almacena la instrucción captada</li>
+            <li><b>Registro de Datos:</b> Se conecta directamente al bus de datos</li>
+        </ul>
+        <h3>Registros de Estado</h3>
+        <p>El registro de estado, también conocido como registro de bandera, palabra de estado del programa y registro de código de condición, se define como un conjunto de bits de bandera dentro de un procesador.</p>
+        <p>Las banderas indican cosas como desbordamiento, igualdad, signo y otros indicadores de estado útiles para la ejecución de instrucciones condicionales.</p>
+        <img src="control.jpg" alt="control" width="500">
+        <br>
+        <h2>2.2.3 Ejemplos de Registros de CPU reales</h2>
+        <p><b>Tipos de registros en CPUs modernas:</b></p>
+        <ol type="1">
+            <li>Registros de Propósito General (GRPs)</li>
+            <li>Registros de segmento</li>
+            <li>Registros de puntero e índice</li>
+            <li>Registros de propósito especial</li>
+        </ol>
+        <br>
+        <h2>2.3 El Ciclo de Instrucción</h2>
+        <h3>Ciclos de computadora</h3>
+        <p>La búsqueda es el proceso de obtener instrucciones de un programa o un elemento de datos de la memoria. El término decodificar se refiere al proceso de traducir las instrucciones a señales que la computadora puede ejecutar. Ejecutar es el proceso de llevar a cabo los comandos. Almacenamiento en este contexto significa escribir el resultado a la memoria.</p>
+        <p><b>Pipelining</b></p>
+        <p>Hoy día la mayoría de las computadoras personales soportan un concepto llamado pipelining. Con pipelining los procesadores inician la búsqueda de una segunda instrucción antes de que se haya completado el ciclo de la computadora de la primera instrucción. Los procesadores que cuentan con pipelining habilitado son más rápidos en el procesamiento.</p>
+        <img src="instruccion.jpg" alt="instruccion" width="500">
+        <h2>2.3.1 Ciclo Fetch-Decode-Execute</h2>
+        <p>El encargado de ejecutar un programa en una computadora u otro sistema computacional es el CPU, lo realiza siguiendo el llamado ciclo Fetch Decode Execute, con este ciclo se ejecutan todas las tareas que una computadora puede realizar.</p>
+        <h3>Fases del ciclo</h3>
+        <ul>
+            <li><b>Fetch (Captura):</b> En esta fase se obtiene la instrucción desde la memoria principal y se almacena en el registro de instrucciones.</li>
+            <li><b>Decode (Decodificación):</b> En esta fase la unidad de control interpreta la instrucción que se encuentra en el registro de instrucciones y genera las señales necesarias para ejecutar la instrucción.</li>
+            <li><b>Execute (Ejecución):</b> En esta fase se llevan a cabo las operaciones indicadas por la instrucción, ya sea una operación aritmética, lógica, de transferencia de datos, etc.</li>
+        </ul>
+        <img src="fetch.jpg" alt="fetch" width="500">
+        <h2>2.3.2 Segmentación de Instrucciones</h2>
+        <p>La segmentación (en inglés pipelining, literalmente 'tubería' o 'cañería') es un método por el cual se consigue aumentar el rendimiento de algunos sistemas electrónicos digitales. Se usa principalmente en los microprocesadores.</p>
+        <h3>Funcionamiento del Pipeline</h3>
+        <p>El símil con la programación existe en que los cálculos deben ser registrados o sincronizados con el reloj cada cierto tiempo para que la ruta crítica (tramo con más carga o retardo computacional entre dos registros de reloj) se reduzca.</p>
+        <h3>Ventaja principal:</h3>
+        <p>Una vez el canal (pipe) está lleno, después de una latencia inicial, los resultados de cada comando vienen uno tras otro cada flanco de reloj y sin latencia extra por estar encadenados dentro del mismo canal, maximizando la frecuencia de trabajo.</p>
+        <img src="instruccion.jpg" alt="instruccion" width="500">
+        <h2>2.3.3 Conjunto de Instrucciones, Características y Funciones</h2>
+        <p>Un conjunto de instrucciones o repertorio de instrucciones, juego de instrucciones o ISA (del inglés Instruction Set Architecture) es una especificación que detalla las instrucciones que una CPU de un ordenador puede entender y ejecutar.</p>
+        <h3>Tipos de ISA:</h3>
+        <ul>
+            <li>CISC (Complex Instruction Set Computer): Conjunto complejo de instrucciones</li>
+            <li>RISC (Reduced Instruction Set Computer): Conjunto reducido de instrucciones</li>
+            <li>SISC (Specific Instruction Set Computer): Conjunto específico de instrucciones</li>
+        </ul>
+        <h3>Arquitectura del Conjunto de Instrucciones (ISA):</h3>
+        <p>Se emplea para distinguir este conjunto de características de la microarquitectura, que son los elementos y técnicas que se emplean para implementar el conjunto de instrucciones. Procesadores con diferentes diseños internos pueden compartir un conjunto de instrucciones; por ejemplo el Intel Pentium y AMD Athlon implementan versiones casi idénticas del conjunto de instrucciones x86.</p>
+        <br>
+        <h1>Unidad 3: Selección de Componentes para el Montaje de una PC</h1>
+        <hr>
+        <h2>3.1 Chipset</h2>
+        <p>Un chipset es el conjunto de circuitos integrados diseñados con base en la arquitectura de un procesador, permitiendo que ese tipo de procesadores funcionen en una placa base. Sirven de puente de comunicación con el resto de componentes de la placa, como son la memoria, las tarjetas de expansión, los puertos USB, ratón, teclado, etc.</p>
+        <h3>Componentes principales:</h3>
+        <p>Las placas base modernas suelen incluir dos integrados principales:</p>
+        <ul>
+            <li><b>Norte:</b> Controla el acceso a la memoria RAM, la tarjeta gráfica y el bus PCI Express.</li>
+            <li><b>Sur:</b> Controla los buses de entrada/salida, como USB, SATA, audio, red, etc.</li>
+        </ul>
+        <h3>Funcionamiento</h3>
+        <p>El chipset es el que hace posible que la placa base funcione como eje del sistema, dando soporte a varios componentes e interconectándolos de forma que se comuniquen entre ellos haciendo uso de diversos buses.</p>
+        <p>Es uno de los pocos elementos que tiene conexión directa con el procesador, gestiona la mayor parte de la información que entra y sale por el bus principal del procesador, del sistema de vídeo y muchas veces de la memoria RAM.</p>
+        <img src="Chipset.jpg" alt="Chipset" width="500">
+        <h2>3.1.1 Unidad de Procesamiento</h2>
+        <p>La unidad central de procesamiento (CPU - Central Processing Unit) es el hardware dentro de una computadora u otros dispositivos programables. Su trabajo es interpretar las instrucciones de un programa informático mediante la realización de las operaciones básicas aritméticas, lógicas y externas.</p>
+        <h3>Componentes de la CPU:</h3>
+        <ul>
+            <li><b>Unidad Aritmético Lógica (ALU):</b> Realiza operaciones aritméticas y lógicas.</li>
+            <li><b>Unidad de Control (CU):</b> Dirige el funcionamiento del procesador.</li>
+            <li><b>Registros:</b> Pequeñas unidades de almacenamiento dentro del CPU para datos e instrucciones.</li>
+        </ul>
+        <h2>3.1.2 Controlador del Bus</h2>
+        <p>El controlador del bus se encarga de la frecuencia de funcionamiento y las señales de sincronismo, temporización y control. Está ubicado en un chip en la placa base.</p>
+        <p>El bus es la vía a través de la que se van a transmitir y recibir todas las comunicaciones, tanto internas como externas, del sistema informático. El bus es solamente un dispositivo de transferencia de información entre los componentes conectados a él, no almacena información alguna en ningún momento.</p>
+        <h3>Funcionamiento:</h3>
+        <p>Los datos, en forma de señal eléctrica, sólo permanecen en el bus el tiempo que necesitan en recorrer la distancia entre los dos componentes implicados en la transferencia.</p>
+        <h2>3.1.3 Puerta de Entrada/Salida</h2>
+        <p>Un puerto de E/S es un enchufe en una computadora al que se conecta un cable. El puerto conecta la CPU a un dispositivo periférico a través de una interfaz de hardware o a la red a través de una interfaz de red.</p>
+        <h3>Tipos de puertos:</h3>
+        <ul>
+            <li><b>Puertos USB:</b> Para conectar dispositivos como teclados, ratones, impresoras, etc.</li>
+            <li><b>Puertos HDMI:</b> Para conectar monitores y televisores.</li>
+            <li><b>Puertos Ethernet:</b> Para conexiones de red cableadas.</li>
+            <li><b>Puertos de audio:</b> Para conectar altavoces y micrófonos.</li>
+        </ul>
+        <h2>3.1.4 Controlador de Acceso Directo a Memoria</h2>
+        <p>El mecanismo de acceso directo a memoria está controlado por un chip especial, el DMAC ("DMA Controller"), que permite realizar estos intercambios sin apenas intervención del procesador.</p>
+        <h3>Evolción histórica</h3>
+        <ul>
+            <li>XT: Integrado 8237A que proporcionaba 4 canales de 8 bits</li>
+            <li>AT: Dos controladores, el segundo en "Cascada" de la línea 4 del primero</li>
+            <li>Canales de 16 bits: Pueden mover 2 Bytes de posiciones contiguas cada vez</li>
+        </ul>
+        <h3>Características</h3>
+        <p>Cada canal tiene asignada una prioridad para el caso de recibirse simultáneamente varias peticiones (los números más bajos tienen prioridad más alta). Pueden ser utilizados por cualquier dispositivo que los necesite (suponiendo que esté diseñado para soportar este modo de operación).</p>
+        <h2>3.2 Almacenamiento</h2>
+        <p>Conforme la tecnología avanza, más datos se van generando, por lo que es necesario contar con un almacenamiento eficiente para poder guardar toda esa información y acceder a ella.</p>
+        <h3>Importancia del almacenamiento:</h3>
+        <p>El almacenamiento de datos llega a ser tan importante en todos los servicios: desde una simple aplicación, contenido multimedia, direcciones, contactos, hasta protocolos de red y todo lo que tiene que ver con el mundo digital.</p>
+        <h3>Evolción del almacenamiento</h3>
+        <p>El almacenamiento de datos ha cambiado mucho, desde los sistemas de disco tradicionales, que muy probablemente se sigan utilizando, pero de una forma más digital: hoy se encuentran conectados a una red y son definidos por un software.</p>
+        <img src="almacenamiento.jpeg" alt="almacenamiento" width="500">
+        <h3>Tipos de conectores:</h3>
+    <ul> 
+        <li><b>SATA:</b> Conector estándar para discos duros y unidades ópticas.</li>
+        <li><b>M.2:</b> Conector para unidades SSD de alta velocidad.</li>
+        <li><b>NVMe:</b> Protocolo para acceder a unidades SSD a través de la interfaz PCIe.</li>
+    </ul>
+    <br>
+    <h1>Unidad 4: Aspectos Básicos de la Computación Paralela</h1>
+    <hr>
+    <h2>4.1 Aspectos Básicos de la Computación Paralela</h2>
+    <p>La computación paralela se basa en la idea de dividir un problema en tareas más pequeñas y procesarlas de manera simultánea utilizando múltiples recursos de computación. Esto permite un procesamiento más rápido y eficiente en comparación con los enfoques secuenciales tradicionales.</p>
+    <h3>Fundamentos principales:</h3>
+    <ul>
+        <li><b>División de tareas:</b> Descomponer un problema en subproblemas que puedan ser resueltos simultáneamente.</li>
+        <li><b>Comunicación entre procesos:</b> Los procesos paralelos deben comunicarse y sincronizarse para compartir datos y coordinar sus acciones.</li>
+        <li><b>Balance de carga:</b> Distribuir las tareas de manera equitativa entre los recursos disponibles para maximizar la eficiencia.</li>
+    </ul>
+    <h2>4.2 Tipos de Computación Paralela</h2>
+    <p>Existen varios tipos de computación paralela que se utilizan en diferentes contextos y escenarios. Estos enfoques se diferencian en cómo se dividen y procesan las tareas y los datos.</p>
+    <h3>Principales tipos:</h3>
+    <ul>
+        <li><b>Paralelismo de Datos:</b> Se enfoca en dividir grandes conjuntos de datos en partes más pequeñas que pueden ser procesadas simultáneamente.</li>
+        <li><b>Paralelismo de Tareas:</b> Consiste en dividir un programa en tareas independientes que pueden ejecutarse en paralelo.</li>
+        <li><b>Paralelismo de Niveles Mixtos:</b> Combina tanto el paralelismo de datos como el de tareas para aprovechar al máximo los recursos disponibles.</li>
+    </ul>
+    <h2>4.3 Sistema de Memoria Compartida</h2>
+    <p>En un sistema de memoria compartida, múltiples procesadores tienen acceso a una memoria común. Esto facilita la comunicación y coordinación entre los procesos paralelos, ya que pueden leer y escribir datos en la misma ubicación de memoria.</p>
+    <h3>Ventajas:</h3>
+    <ul>
+        <li>Facilita la programación al permitir que los procesos compartan datos fácilmente.</li>
+        <li>Reduce la necesidad de comunicación explícita entre procesos.</li>
+    </ul>
+    <h3>Desventajas:</h3>
+    <ul>
+        <li>Puede generar problemas de concurrencia y sincronización.</li>
+        <li>Escalabilidad limitada debido a la contención de memoria.</li>
+    </ul>
+    <h2>4.4 Sistema de Memoria Distribuida</h2>
+    <p>En un sistema de memoria distribuida, cada procesador tiene su propia memoria local y no hay una memoria común compartida. Los procesos deben comunicarse entre sí mediante mensajes para compartir datos y coordinar sus acciones.</p>
+    <h3>Ventajas:</h3>
+    <ul>
+        <li>Mejor escalabilidad, ya que cada procesador puede operar de manera independiente.</li>
+        <li>Reducción de la contención de memoria.</li>
+    </ul>
+    <h3>Desventajas:</h3>
+    <ul>
+        <li>Mayor complejidad en la programación debido a la necesidad de comunicación explícita entre procesos.</li>
+        <li>Mayor latencia en la comunicación entre procesadores.</li>
+    </ul>
+    <br>
+    <h1>Práticas</h1>
+    <hr>
+    <h1>Práctica 1</h1>
+    <h2>Armar y Desmontar una PC</h2>
+    <h3>Objetivo</h3>
+    <p>Familiarizarse con los componentes de una computadora y aprender a ensamblarla y desmontarla correctamente.</p>
+    <h3>Procedimiento</h3>
+    <ol>
+        <li>Reunir todos los componentes necesarios: placa base, CPU, memoria RAM, disco duro, fuente de alimentación, caja, etc.</li>
+        <li>Colocar la placa base en la caja y asegurarla con tornillos.</li>
+        <li>Instalar la CPU en el zócalo correspondiente y aplicar pasta térmica si es necesario.</li>
+        <li>Colocar el disipador de calor y el ventilador sobre la CPU.</li>
+        <li>Insertar los módulos de memoria RAM en las ranuras correspondientes.</li>
+        <li>Conectar el disco duro y otros dispositivos de almacenamiento.</li>
+        <li>Conectar la fuente de alimentación a la placa base y a los demás componentes.</li>
+        <li>Verificar todas las conexiones y asegurarse de que todo esté correctamente instalado.</li>
+        <li>Encender la computadora para comprobar que funcione correctamente.</li>
+        <li>Desmontar la computadora siguiendo los pasos inversos al ensamblaje.</li>
+    </ol>
+    <h3>Componentes Identificados</h3>
+    <ul>
+        <li>Placa base</li>
+        <li>CPU</li>
+        <li>Memoria RAM</li>
+        <li>Disco duro</li>
+        <li>Fuente de alimentación</li>
+        <li>Caja</li>
+        <li>Disipador de calor y ventilador</li>
+    </ul>
+    <img src="Practica1.jpeg" alt="Practica1" width="500">
+    <br>
+    <h1>Práctica 2</h1>
+    <h2>Procesadores</h2>
+    <h3>Objetivo</h3>
+    <p>Analizar las características y diferencias entre distintos tipos de procesadores.</p>
+    <h3>Resultados</h3>
+    <ul>
+        <li>Identificación de diferentes arquitecturas de procesadores (CISC, RISC, etc.).</li>
+        <li>Comparación de velocidades de reloj y núcleos entre varios modelos.</li>
+        <li>Evaluación del rendimiento en tareas específicas.</li>
+    </ul>
+    <img src="Practica2.jpeg" alt="Practica2" width="500">
+    <br>
+    <h1>Práctica 3</h1>
+    <h2>Memoria RAM</h2>
+    <h3>Objetivo</h3>
+    <p>Comprender el funcionamiento y tipos de memoria RAM utilizados en computadoras.</p>
+    <h3>Verificación</h3>
+    <ul>
+        <li>Identificación de diferentes tipos de memoria RAM (DDR3, DDR4, etc.).</li>
+        <li>Medición de la latencia y velocidad de transferencia de datos.</li>
+        <li>Evaluación del impacto de la memoria RAM en el rendimiento del sistema.</li>
+    </ul>
+    <img src="Practica3.jpeg" alt="Practica3" width="500">
+    <br>
+    <h1>Práctica 4</h1>
+    <h2>Desmontaje y Remontaje de una Computadora</h2>
+    <h3>Objetivo</h3>
+    <p>Desarrollar habilidades para desmontar y remontar una computadora de manera segura y eficiente.</p>
+    <h3>Pasos Seguidos</h3>
+    <ol>
+        <li>Apagar y desconectar la computadora de la fuente de alimentación.</li>
+        <li>Retirar la carcasa de la computadora.</li>
+        <li>Desconectar y retirar todos los componentes internos (placa base, CPU, RAM, discos duros, etc.).</li>
+        <li>Inspeccionar cada componente para identificar posibles daños o desgaste.</li>
+        <li>Remontar la computadora siguiendo los pasos inversos al desmontaje.</li>
+        <li>Verificar todas las conexiones antes de encender la computadora nuevamente.</li>
+    </ol>
+    <img src="Practica4.jpeg" alt="Practica4" width="500">
+    </body>
+</html>
